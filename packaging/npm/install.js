@@ -4,8 +4,12 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
+const { pipeline } = require('stream/promises');
 
 const { version, repository } = require('./package.json');
+
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+const MAX_REDIRECTS = 5;
 
 const TARGETS = {
   'win32-x64':    { rid: 'win-x64',    ext: 'zip',    bin: 'nona.exe' },
@@ -47,29 +51,64 @@ function normalizeRepositoryPath(repo) {
   return parsed.pathname.replace(/^\/+/, '');
 }
 
-function download(url, dest, cb) {
-  const file = fs.createWriteStream(dest);
-  https.get(url, (res) => {
-    if (res.statusCode === 301 || res.statusCode === 302) {
-      file.close();
-      fs.unlink(dest, () => download(res.headers.location, dest, cb));
-      return;
-    }
-    if (res.statusCode !== 200) {
-      file.close();
-      fs.unlink(dest, () => {});
-      cb(new Error(`HTTP ${res.statusCode} downloading ${url}`));
-      return;
-    }
-    res.pipe(file);
-    file.on('finish', () => file.close(cb));
-  }).on('error', (err) => {
-    fs.unlink(dest, () => {});
-    cb(err);
-  });
+function buildDownloadUrls(repoPath, version, assetName) {
+  const baseUrl = `https://github.com/${repoPath}/releases/download`;
+  return [
+    `${baseUrl}/${version}/${assetName}`,
+    `${baseUrl}/cli-v${version}/${assetName}`,
+  ];
 }
 
-function main() {
+async function getDownloadResponse(url, attemptedUrls) {
+  let requestUrl = new URL(url);
+  for (let redirects = 0; ; redirects += 1) {
+    // Release asset redirects can include credentials in the query string.
+    attemptedUrls.push(`${requestUrl.origin}${requestUrl.pathname}${requestUrl.search ? '?[redacted]' : ''}`);
+    const response = await new Promise((resolve, reject) => {
+      https.get(requestUrl, resolve).once('error', reject);
+    });
+    if (!REDIRECT_STATUSES.has(response.statusCode)) {
+      return response;
+    }
+
+    response.destroy();
+    if (!response.headers.location) {
+      throw new Error(`HTTP ${response.statusCode} redirect is missing a Location header`);
+    }
+    if (redirects === MAX_REDIRECTS) {
+      throw new Error(`Exceeded ${MAX_REDIRECTS} download redirects`);
+    }
+    requestUrl = new URL(response.headers.location, requestUrl);
+  }
+}
+
+async function download(urls, dest) {
+  const attemptedUrls = [];
+  try {
+    for (const url of urls) {
+      const response = await getDownloadResponse(url, attemptedUrls);
+      if (response.statusCode === 200) {
+        try {
+          await pipeline(response, fs.createWriteStream(dest));
+        } catch (err) {
+          await fs.promises.unlink(dest).catch(() => {});
+          throw err;
+        }
+        return;
+      }
+
+      response.destroy();
+      if (response.statusCode !== 404) {
+        throw new Error(`HTTP ${response.statusCode}`);
+      }
+    }
+    throw new Error('HTTP 404');
+  } catch (err) {
+    throw new Error(`${err.message}\nAttempted URLs:\n${attemptedUrls.join('\n')}`, { cause: err });
+  }
+}
+
+async function main() {
   const repoPath = normalizeRepositoryPath(repository);
   const key = `${process.platform}-${process.arch}`;
   const target = TARGETS[key];
@@ -77,12 +116,13 @@ function main() {
   if (!target) {
     console.error(`nona-cli: unsupported platform ${key}.`);
     console.error(`Install manually from https://github.com/${repoPath}/releases`);
-    process.exit(1);
+    process.exitCode = 1;
+    return;
   }
 
   const { rid, ext, bin } = target;
   const assetName = `nona-cli_${version}_${rid}.${ext}`;
-  const downloadUrl = `https://github.com/${repoPath}/releases/download/cli-v${version}/${assetName}`;
+  const downloadUrls = buildDownloadUrls(repoPath, version, assetName);
   const binDir = path.join(__dirname, 'bin');
   const archivePath = path.join(binDir, assetName);
 
@@ -90,41 +130,40 @@ function main() {
 
   process.stdout.write(`Downloading nona-cli ${version} for ${key}...\n`);
 
-  download(downloadUrl, archivePath, (err) => {
-    if (err) {
-      console.error(`nona-cli install failed: ${err.message}`);
-      process.exit(1);
+  await download(downloadUrls, archivePath);
+
+  try {
+    if (ext === 'zip') {
+      execSync(
+        `powershell -Command "Expand-Archive -Path '${archivePath}' -DestinationPath '${binDir}' -Force"`,
+        { stdio: 'pipe' }
+      );
+    } else {
+      execSync(`tar -xzf "${archivePath}" -C "${binDir}"`, { stdio: 'pipe' });
     }
 
-    try {
-      if (ext === 'zip') {
-        execSync(
-          `powershell -Command "Expand-Archive -Path '${archivePath}' -DestinationPath '${binDir}' -Force"`,
-          { stdio: 'pipe' }
-        );
-      } else {
-        execSync(`tar -xzf "${archivePath}" -C "${binDir}"`, { stdio: 'pipe' });
-      }
+    fs.unlinkSync(archivePath);
 
-      fs.unlinkSync(archivePath);
-
-      const binaryPath = path.join(binDir, bin);
-      if (process.platform !== 'win32') {
-        fs.chmodSync(binaryPath, 0o755);
-      }
-
-      process.stdout.write(`nona-cli ready at ${binaryPath}\n`);
-    } catch (e) {
-      console.error(`nona-cli extraction failed: ${e.message}`);
-      process.exit(1);
+    const binaryPath = path.join(binDir, bin);
+    if (process.platform !== 'win32') {
+      fs.chmodSync(binaryPath, 0o755);
     }
-  });
+
+    process.stdout.write(`nona-cli ready at ${binaryPath}\n`);
+  } catch (err) {
+    console.error(`nona-cli extraction failed: ${err.message}`);
+    process.exitCode = 1;
+  }
 }
 
 if (require.main === module) {
-  main();
+  main().catch((err) => {
+    console.error(`nona-cli install failed: ${err.message}`);
+    process.exitCode = 1;
+  });
 }
 
 module.exports = {
+  buildDownloadUrls,
   normalizeRepositoryPath,
 };
