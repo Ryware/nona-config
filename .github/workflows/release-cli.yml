@@ -47,7 +47,7 @@ jobs:
           node-version: ${{ matrix.node }}
 
       - name: Run npm installer tests
-        run: node --test packaging/npm
+        run: node --test packaging/npm/install.test.js
 
       - name: Run CLI tests
         run: dotnet test cli/tests/Nona.Cli.Tests/Nona.Cli.Tests.csproj
