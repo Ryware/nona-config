@@ -45,6 +45,14 @@ export default defineConfig({
 				icon('icon', '/favicon-16x16.png', { type: 'image/png', sizes: '16x16' }),
 				icon('apple-touch-icon', '/apple-touch-icon.png', { sizes: '180x180' }),
 				{ tag: 'meta', attrs: { name: 'theme-color', content: '#070A13' } },
+				// Vercel Web Analytics. The docs are served through nonaconfig.com/docs, so the
+				// root-relative script path resolves on nonaconfig.com and page views land in the
+				// nona-landing project's analytics under /docs/*.
+				{
+					tag: 'script',
+					content: 'window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };',
+				},
+				{ tag: 'script', attrs: { defer: true, src: '/_vercel/insights/script.js' } },
 			],
 			components: {
 				Footer: './src/components/Footer.astro',
