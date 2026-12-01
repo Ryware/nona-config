@@ -17,6 +17,8 @@ Nona gives you the same feature flag and remote config capabilities as Firebase 
 - Use **kill switches** to disable broken features in seconds
 - Fetch everything via **one REST API call** — no SDK required in any language
 
+Nona is built and maintained by [Ryware](https://ryware.dev).
+
 ### ▶ [Try the live demo](https://demo.nonaconfig.com)
 
 A real Nona instance with sample projects, environments and releases. You are signed in
@@ -420,4 +422,4 @@ Issues and pull requests are welcome. See the [issues tracker](https://github.co
 
 [Apache 2.0](LICENSE.txt) — free to use, self-host, and modify.
 
-Built by [Ryware.dev](https://ryware.dev)
+Built by [Ryware](https://ryware.dev).

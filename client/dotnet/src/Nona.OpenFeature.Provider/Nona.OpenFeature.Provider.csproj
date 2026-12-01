@@ -7,8 +7,8 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <PackageId>Nona.OpenFeature.Provider</PackageId>
     <Version>0.1.0</Version>
-    <Authors>Nona</Authors>
-    <Company>Nona</Company>
+    <Authors>Ryware</Authors>
+    <Company>Ryware</Company>
     <Title>Nona OpenFeature Provider</Title>
     <Description>OpenFeature provider for Nona — use Nona remote config and feature flags through the OpenFeature .NET SDK.</Description>
     <PackageTags>nona;openfeature;open-feature;provider;feature-flags;feature-toggles;remote-config;configuration;config</PackageTags>

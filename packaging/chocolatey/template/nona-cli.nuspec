@@ -4,8 +4,8 @@
     <id>nona-cli</id>
     <version>{{VERSION}}</version>
     <title>Nona CLI</title>
-    <authors>Ryware.dev</authors>
-    <owners>rywaredev</owners>
+    <authors>Ryware</authors>
+    <owners>Ryware</owners>
     <projectUrl>https://github.com/Ryware/nona-config</projectUrl>
     <packageSourceUrl>https://github.com/Ryware/nona-config/tree/development/packaging/chocolatey</packageSourceUrl>
     <docsUrl>https://github.com/Ryware/nona-config/tree/development/cli/src/Nona.Cli</docsUrl>
@@ -13,7 +13,7 @@
     <licenseUrl>https://github.com/Ryware/nona-config/blob/development/LICENSE.txt</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <summary>Cross-platform CLI for Nona Config administration and migrations.</summary>
-    <description>Nona CLI provides command-line access for Nona Config key management, authentication, saved defaults, and Firebase Remote Config migrations. This Chocolatey package installs the standalone Windows CLI from the official GitHub Releases for x64 and ARM64 systems.</description>
+    <description>Nona CLI provides command-line access for Nona Config key management, authentication, saved defaults, and Firebase Remote Config migrations. This Chocolatey package installs the standalone Windows CLI from the official GitHub Releases for x64 and ARM64 systems. Nona is built and maintained by [Ryware](https://ryware.dev).</description>
     <releaseNotes>https://github.com/Ryware/nona-config/releases/tag/cli-v{{VERSION}}</releaseNotes>
     <tags>nona nona-config cli remote-config feature-flags</tags>
   </metadata>

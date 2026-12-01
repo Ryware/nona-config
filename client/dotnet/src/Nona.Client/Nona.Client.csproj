@@ -7,8 +7,8 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <PackageId>Nona.Client</PackageId>
     <Version>0.3.0</Version>
-    <Authors>Nona</Authors>
-    <Company>Nona</Company>
+    <Authors>Ryware</Authors>
+    <Company>Ryware</Company>
     <Title>Nona Client</Title>
     <Description>Official .NET client for Nona — an open-source, self-hosted remote configuration and feature flag service (a Firebase Remote Config alternative). Read config values and feature flags at runtime with a single typed call.</Description>
     <PackageTags>nona;remote-config;feature-flags;feature-toggles;self-hosted;firebase-remote-config;firebase-alternative;configuration;config;client;sdk</PackageTags>
