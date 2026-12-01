@@ -42,16 +42,14 @@ The first automated setup path is `nona init`, which creates or reuses the envir
 nona init --yes --base-url https://nona.example.com --email admin@example.com --password <password> --project storefront --env production
 ```
 
-In admin:
+New projects start with `Production` by default. To add `staging` in admin:
 
 1. open `Projects`
 2. open the project
 3. click `Add Environment`
 4. create `staging`
-5. click `Add Environment` again
-6. create `production`
 
-Those environments then appear as selectable tabs on the project page.
+Both `Production` and `staging` appear as tabs on the project page.
 
 Use `init` for bootstrap automation and the admin project screen for day-to-day environment management.
 

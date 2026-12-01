@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: nona
+    runtime: image
+    # Persistent disks need a paid Render instance.
+    plan: 0.5c-512mb
+    image:
+      url: docker.io/rywaredev/nona:latest
+    healthCheckPath: /auth/first-time
+    disk:
+      name: nona-data
+      mountPath: /var/lib/nona
+      sizeGB: 1

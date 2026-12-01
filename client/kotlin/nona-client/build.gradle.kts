@@ -64,7 +64,7 @@ mavenPublishing {
             developer {
                 id.set("ryware")
                 name.set("Ryware")
-                url.set("https://github.com/Ryware")
+                url.set("https://ryware.dev")
             }
         }
 

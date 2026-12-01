@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest a change to Nona.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe where you get stuck and what you do today.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What would you change?
+      description: Describe how you would use the change. An example request or UI step is welcome.
+    validations:
+      required: true

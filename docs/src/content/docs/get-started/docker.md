@@ -67,7 +67,7 @@ nona init \
   --project storefront
 ```
 
-This registers or logs in the admin, creates or reuses the `storefront` project, creates or reuses the `production` environment, seeds `Features:Example=true`, creates an API key, and prints a ready-to-paste `.env` block. Save the key immediately because it is printed only once.
+This registers or logs in the admin, creates or reuses the `storefront` project, and seeds `Features:Example=true` in the `Production` environment. It also creates an API key and prints a ready-to-paste `.env` block. Save the key immediately because it is printed only once.
 
 `--yes` makes this safe for scripts and CI: the command never prompts and exits with an invalid-args error if a required value is missing.
 
@@ -91,15 +91,14 @@ http://localhost:18080/login
 
 ## What to click next in admin
 
-If you used `nona init`, your first project, `production` environment, starter flag, and API key already exist. Open the admin UI when you want to inspect them or add more.
+If you used `nona init`, your first project, `Production` environment, starter flag, and API key already exist. Open the admin UI when you want to inspect them or add more.
 
 For a UI-driven setup:
 
 1. open `Projects`
 2. create or open the project you want to configure
-3. click `Add Environment`
-4. create `staging` or `production`
-5. click `Add Parameter`
+3. select the default `Production` tab, or use `Add Environment` to create `staging`
+4. click `Add Parameter`
 
 ## Basic health checks
 
@@ -153,7 +152,7 @@ That volume holds the local data the container needs. If you remove the containe
 
 ### What should I do right after the container starts?
 
-Use `nona init` for the shortest automated path. It creates the first account if needed, creates the first project and environment, adds a starter flag, creates an API key, and prints a verification curl.
+Use `nona init` for the shortest automated path. It creates the first account and project if needed, adds a starter flag in `Production`, creates an API key, and prints a verification curl.
 
 That proves the instance is not only running, but also usable by an application.
 
