@@ -2,28 +2,31 @@
 
 **Self-hosted feature flags and remote configuration for web, mobile, and backend apps.**
 
-[![Live demo](https://img.shields.io/badge/Live_demo-demo.nonaconfig.com-5b6ef5?style=flat-square&logo=googlechrome&logoColor=white)](https://demo.nonaconfig.com)
+Nona gives you remote config and boolean kill switches for each environment. You can publish immutable releases, roll back by activating an earlier release, and create audited share links for a single parameter. Apps read values over plain HTTP from any language. Run it in one container with SQLite. Nona has no per-user targeting, segments, percentage rollouts, or experiments.
+
+Nona is built and maintained by [Ryware](https://ryware.dev).
+
+### [Try it now, no install](https://demo.nonaconfig.com)
+
+The live demo signs you in as an administrator. Edit a parameter or try a release in a sample project. The demo resets nightly.
+
+Run Nona locally with Docker.
+
+```bash
+docker run -d \
+  --name nona \
+  --restart unless-stopped \
+  -p 18080:8080 \
+  -v nona-data:/var/lib/nona \
+  rywaredev/nona:latest
+```
+
 [![Docker Pulls](https://img.shields.io/docker/pulls/rywaredev/nona?style=flat-square&logo=docker)](https://hub.docker.com/r/rywaredev/nona)
 [![npm](https://img.shields.io/npm/v/nona-client?style=flat-square&logo=npm)](https://www.npmjs.com/package/nona-client)
 [![NuGet](https://img.shields.io/nuget/v/Nona.Client?style=flat-square&logo=nuget)](https://www.nuget.org/packages/Nona.Client)
 [![Chocolatey](https://img.shields.io/chocolatey/v/nona-cli?style=flat-square&logo=chocolatey)](https://community.chocolatey.org/packages/nona-cli)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg?style=flat-square)](LICENSE.txt)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Ryware/nona-config/badge)](https://scorecard.dev/viewer/?uri=github.com/Ryware/nona-config)
-
-Nona gives you the same feature flag and remote config capabilities as Firebase Remote Config — without the Google account, without the lock-in, and running entirely on your own infrastructure.
-
-- Toggle **feature flags** from a dashboard without redeploying
-- Update **mobile app config** (iOS, Android, React Native, Flutter) without an app store release
-- Use **kill switches** to disable broken features in seconds
-- Fetch everything via **one REST API call** — no SDK required in any language
-
-Nona is built and maintained by [Ryware](https://ryware.dev).
-
-### ▶ [Try the live demo](https://demo.nonaconfig.com)
-
-A real Nona instance with sample projects, environments and releases. You are signed in
-automatically as an administrator — no account, no install. Everything resets nightly,
-so change whatever you like.
 
 > 🌐 [nonaconfig.com](https://nonaconfig.com) &nbsp;·&nbsp; 🐳 [Docker Hub](https://hub.docker.com/r/rywaredev/nona) &nbsp;·&nbsp; 📦 [npm](https://www.npmjs.com/package/nona-client) &nbsp;·&nbsp; 📦 [NuGet](https://www.nuget.org/packages/Nona.Client)
 
@@ -34,6 +37,7 @@ so change whatever you like.
 - [Why We Open Sourced Nona](#why-we-open-sourced-nona)
 - [Why Nona](#why-nona)
 - [Quick Start](#quick-start)
+  - [Deploy](#deploy)
 - [Repository Layout](#repository-layout)
 - [Client Libraries](#client-libraries)
 - [API](#api)
@@ -70,22 +74,7 @@ Nona runs as a single Docker container with SQLite in standalone mode and embedd
 
 ## Quick Start
 
-Want to look around before installing anything? [Try the live demo](https://demo.nonaconfig.com).
-
-```bash
-docker run -d \
-  --name nona \
-  --restart unless-stopped \
-  -p 18080:8080 \
-  -v nona-data:/var/lib/nona \
-  rywaredev/nona:latest
-```
-
-- **Web UI:** `http://localhost:18080`
-- **API base:** `http://localhost:18080`
-- **Guided setup:** `https://nonaconfig.com/docs/get-started/`
-
-Create a project, add an environment, set your first key-value pair, and create an API key. Then fetch the working value:
+After starting the container above, open the admin UI at `http://localhost:18080` and set up your administrator account. A new project already has a **Production** environment. In Production, add a client-scoped boolean called `Features:Checkout` with the value `true`. Create a client-scoped API key in the same project, then fetch the working value.
 
 ```bash
 curl "http://localhost:18080/api/environments/production/parameters/Features%3ACheckout" \
@@ -99,9 +88,11 @@ X-Nona-Content-Type: boolean
 true
 ```
 
-The API key is bound to one project, so the request path only needs the environment and key. For a full walkthrough, start with [First project](https://nonaconfig.com/docs/get-started/first-project/) and [First API call](https://nonaconfig.com/docs/get-started/first-api-call/).
+The API key is bound to one project, so the request path only needs the environment and key. See the [Node and curl examples](examples/) or follow the [setup guide](https://nonaconfig.com/docs/get-started/).
 
-If you are expecting LaunchDarkly-style evaluation, this is the key distinction: Nona reads are keyed by project, environment, scope, and key. There is no built-in runtime targeting, percentage rollout, or `userId`-based evaluation on the HTTP read path.
+### Deploy
+
+Use [Docker Compose](deploy/compose/) on your own server, or deploy the same image to your own account with the [Fly.io config](deploy/fly/fly.toml) or the [Render Blueprint](deploy/render/render.yaml). See the [deployment guide](deploy/README.md) for setup steps.
 
 ---
 
@@ -414,7 +405,7 @@ environment containing 10,000 keys.
 
 ## Contributing
 
-Issues and pull requests are welcome. See the [issues tracker](https://github.com/ryware/nona-config/issues) to report bugs or request features.
+See the [contributing guide](CONTRIBUTING.md) for local setup and tests. To report a bug or request a feature, use the [issue tracker](https://github.com/ryware/nona-config/issues).
 
 ---
 
