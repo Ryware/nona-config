@@ -51,6 +51,8 @@ Install the packages:
 npm install nona-client nona-openfeature-provider @openfeature/server-sdk
 ```
 
+If strict type-checking with a recent TypeScript version reports `TS2344` in `@openfeature/server-sdk/dist/types.d.ts`, set `"skipLibCheck": true` under `compilerOptions` in `tsconfig.json`. This works around an upstream OpenFeature declaration error.
+
 Basic setup:
 
 ```js

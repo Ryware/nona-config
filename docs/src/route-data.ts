@@ -963,7 +963,7 @@ const PAGE_FAQS: Record<string, FaqItem[]> = {
 		{
 			question: 'What should I do right after the container starts?',
 			answer:
-				'Create the first account with nona auth register or the admin UI, create a project and environment, then add a parameter and test a real read.',
+				'Run nona init to set up the first account and project, add a starter flag in Production, and print a curl command to verify the read.',
 		},
 		{
 			question: 'When should I move to the production deployment guides?',
@@ -975,12 +975,12 @@ const PAGE_FAQS: Record<string, FaqItem[]> = {
 		{
 			question: 'How many environments should I create first?',
 			answer:
-				'In most cases, start with two: one non-production environment such as staging and one production environment.',
+				'Add staging alongside the default Production environment so you can test changes before applying them to live values.',
 		},
 		{
 			question: 'Should I create environments in the CLI or admin?',
 			answer:
-				'For the current documented flow, create the project wherever you prefer, then create environments in the admin UI.',
+				'Use nona init to set up the first project from the CLI. To add an environment such as staging, use Add Environment in the admin UI.',
 		},
 		{
 			question: 'Should one app get one project?',
@@ -1292,8 +1292,8 @@ const PAGE_HOW_TOS: Record<string, HowToStepItem[]> = {
 			text: 'Run nona auth register against http://localhost:18080 for non-interactive setup, or visit http://localhost:18080/register in the admin UI.',
 		},
 		{
-			name: 'Create the initial project and environment',
-			text: 'Open Projects, create or open a project, add at least one environment such as staging or production, then add a parameter.',
+			name: 'Set up the first parameter',
+			text: 'Open Projects and create or open a project. Add a parameter in its default Production environment, or use Add Environment to create staging first.',
 		},
 		{
 			name: 'Create an API key',
@@ -1322,8 +1322,8 @@ const PAGE_HOW_TOS: Record<string, HowToStepItem[]> = {
 			text: 'Add a non-production environment such as staging so you have a safe place to test values.',
 		},
 		{
-			name: 'Create production',
-			text: 'Add the production environment and verify both environments appear as tabs on the project page.',
+			name: 'Verify the environment tabs',
+			text: 'Check that staging and the default Production environment appear as tabs on the project page.',
 		},
 	],
 	'get-started/first-api-call': [

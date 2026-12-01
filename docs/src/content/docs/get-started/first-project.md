@@ -5,11 +5,7 @@ description: Create a Nona project and environment so your app has a place to st
 
 A Nona project groups related config for one app or service.
 
-Inside a project, you create environments such as:
-
-- `development`
-- `staging`
-- `production`
+A new project starts with a `Production` environment by default. Add environments such as `staging` as you need them.
 
 Think of the project as the boundary for:
 
@@ -20,7 +16,7 @@ Think of the project as the boundary for:
 
 ## Suggested first setup
 
-Start with one project for your app, one `production` environment, and one non-production environment such as `staging`. For many teams, `storefront` with `staging` and `production` is enough to get real separation without adding unnecessary complexity.
+For a first app such as `storefront`, use `Production` for live values and add `staging` to test changes.
 
 ## In admin
 
@@ -30,14 +26,12 @@ Start with one project for your app, one `production` environment, and one non-p
 4. open the project
 5. click `Add Environment`
 6. create `staging`
-7. click `Add Environment` again
-8. create `production`
 
 Once an environment exists, it appears as a selectable environment tab on the project page.
 
 ## With the CLI
 
-For a fresh setup, create the first project and `production` environment with `init`:
+For a fresh setup, run `init` to create the first project and use its default `Production` environment:
 
 ```bash
 nona init --yes --base-url https://nona.example.com --email admin@example.com --password <password> --project storefront
@@ -71,7 +65,7 @@ Projects and environments are the base for config entry reads, API key scoping, 
 You might start with:
 
 - project: `storefront`
-- environment: `production`
+- environment: `Production`
 - key: `Features:Checkout`
 
 Later, that same project might also hold:
@@ -84,24 +78,17 @@ That is why the project/environment layer comes first. Everything else builds on
 
 ## Validate the setup
 
-Confirm the project appears in `Projects`, `staging` and `production` show up as environment tabs, and the project is available as a later CLI target for commands such as `nona entries set` and `nona keys create`.
+Confirm the project appears in `Projects` and both `Production` and `staging` appear as environment tabs. You can target the project with CLI commands such as `nona entries set` and `nona keys create`.
 
 ## First project FAQ
 
 ### How many environments should I create first?
 
-Start with two in most cases:
-
-- one non-production environment such as `staging`
-- one `production` environment
-
-That is enough to test changes safely without creating an overly complex environment model.
+Add `staging` alongside the default `Production` environment so you can test changes before applying them to live values.
 
 ### Should I create environments in the CLI or admin?
 
-Use `nona init` for the first automated project and environment. For additional environments, use the admin UI.
-
-That matches the current repo workflow most directly.
+Use `nona init` to set up the first project from the CLI. To add an environment such as `staging`, use `Add Environment` in the admin UI.
 
 ### Should one app get one project?
 

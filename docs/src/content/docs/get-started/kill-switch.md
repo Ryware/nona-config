@@ -1,6 +1,6 @@
 ---
 title: Add a kill switch
-description: Use a boolean Nona parameter as a kill switch so you can disable risky behavior instantly without redeploying or shipping an update.
+description: Use a boolean Nona parameter as a kill switch to disable risky behavior without redeploying or shipping an update.
 ---
 
 A kill switch is one of the simplest and most valuable feature flag patterns.
@@ -14,6 +14,8 @@ Create a boolean entry such as:
 - scope: `client` or `all`
 
 When something goes wrong, set it to `false`.
+
+An uncached read of working parameters from the primary sees the edit on the next request. If your app caches the flag, it sees the edit after the cache expires or the snapshot refreshes.
 
 For backend-only behavior, use `server` scope instead.
 
@@ -34,7 +36,7 @@ The best kill switches guard code paths that are valuable to disable quickly und
 
 1. open `Projects`
 2. open the target project
-3. select the environment you want to protect, usually `production`
+3. select the environment you want to protect, usually `Production`
 4. click `Add Parameter`
 5. create a boolean parameter such as `Features:Checkout`
 6. set the initial value to `true`

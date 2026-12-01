@@ -249,9 +249,11 @@ If a JavaScript read fails:
 For a mobile or JavaScript app, the usual sequence is:
 
 1. call `getAllValues()` once to prime startup flags
-2. confirm the value changes when you edit it in admin
-3. add TTL cache only if repeated reads justify it
+2. edit a value in admin, then call `getAllValues()` again before checking it
+3. set a refresh interval if the app needs to pick up edits while it runs
 4. move to OpenFeature when the app becomes flag-heavy
+
+A primed snapshot serves its values until you refresh it with `getAllValues()` or it is evicted. For individual reads that fetch from the server, set `cacheTtlMs` to cache the response. The next read after the TTL expires fetches it again.
 
 ## OpenFeature provider
 
