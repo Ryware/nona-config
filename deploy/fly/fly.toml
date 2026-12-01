@@ -1,0 +1,22 @@
+# Replace this with your own Fly app name.
+app = "nona-your-app"
+primary_region = "iad"
+
+[build]
+  image = "rywaredev/nona:latest"
+
+[mounts]
+  source = "nona_data"
+  destination = "/var/lib/nona"
+  initial_size = "1GB"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/auth/first-time"
+    grace_period = "15s"
+    interval = "30s"
+    timeout = "5s"

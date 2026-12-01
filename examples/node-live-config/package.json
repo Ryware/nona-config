@@ -1,0 +1,14 @@
+{
+  "name": "nona-node-live-config-example",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "nona-client": "^4.0.1"
+  }
+}

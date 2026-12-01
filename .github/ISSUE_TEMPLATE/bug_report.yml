@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a problem you can reproduce in Nona.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use [SECURITY.md](https://github.com/Ryware/nona-config/blob/development/SECURITY.md) to report a security issue. Remove credentials and private config values from logs and screenshots.
+  - type: input
+    id: version
+    attributes:
+      label: Nona version and setup
+      description: Include the Docker tag or commit, and the CLI or SDK version if it matters.
+      placeholder: Docker tag, standalone, Node.js client version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the smallest set of steps, commands, or sample values that trigger the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the error message, HTTP status, or relevant log excerpt if available.
+    validations:
+      required: true
