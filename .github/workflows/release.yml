@@ -1,5 +1,5 @@
 name: Release
-run-name: Release ${{ inputs.version }}
+run-name: Release ${{ inputs.version }} (${{ inputs.scope }})
 
 on:
   workflow_dispatch:
@@ -8,6 +8,14 @@ on:
         description: Stable shared release version, for example 4.0.0
         required: true
         type: string
+      scope:
+        description: Components to release
+        required: false
+        type: choice
+        options:
+          - all
+          - cli
+        default: all
 
 permissions:
   contents: write
@@ -54,6 +62,7 @@ jobs:
 
   clients:
     name: Client SDK release
+    if: inputs.scope != 'cli'
     needs: prepare
     uses: ./.github/workflows/client-sdk-release.yml
     with:
@@ -63,6 +72,7 @@ jobs:
 
   container:
     name: Container release
+    if: inputs.scope != 'cli'
     needs: prepare
     uses: ./.github/workflows/container-image-ci.yml
     with:
@@ -73,6 +83,7 @@ jobs:
 
   swift:
     name: Swift CocoaPods release
+    if: inputs.scope != 'cli'
     needs: prepare
     uses: ./.github/workflows/swift-release.yml
     with:

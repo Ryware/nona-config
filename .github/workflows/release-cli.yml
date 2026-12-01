@@ -46,6 +46,9 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
 
+      - name: Run npm installer tests
+        run: node --test packaging/npm/install.test.js
+
       - name: Run CLI tests
         run: dotnet test cli/tests/Nona.Cli.Tests/Nona.Cli.Tests.csproj
 
@@ -260,6 +263,21 @@ jobs:
         run: |
           cd packaging/npm
           npm version ${{ needs.release.outputs.version }} --no-git-tag-version
+
+      - name: Smoke test npm installer
+        working-directory: packaging/npm
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ needs.release.outputs.version }}
+        run: |
+          trap 'rm -rf bin' EXIT
+          node install.js
+          installed_version=$(./bin/nona --version)
+          printf '%s\n' "$installed_version"
+          if [[ "$installed_version" != *"$RELEASE_VERSION"* ]]; then
+            echo "Expected nona --version to contain $RELEASE_VERSION" >&2
+            exit 1
+          fi
 
       - name: Publish to npm
         run: npm publish --access public --provenance
