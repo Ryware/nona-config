@@ -2,6 +2,7 @@
   "name": "nona-client",
   "version": "0.2.1",
   "description": "Typed JavaScript/TypeScript client for Nona — open-source, self-hosted remote config and feature flags (a Firebase Remote Config alternative).",
+  "homepage": "https://nonaconfig.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Ryware/nona-config.git",
@@ -40,7 +41,10 @@
     "sdk",
     "api"
   ],
-  "author": "Nona",
+  "author": {
+    "name": "Ryware",
+    "url": "https://ryware.dev"
+  },
   "license": "Apache-2.0",
   "engines": {
     "node": ">=18"

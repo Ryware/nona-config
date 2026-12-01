@@ -10,6 +10,9 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>nona</ToolCommandName>
     <PackageId>Nona.Cli</PackageId>
+    <Authors>Ryware</Authors>
+    <Company>Ryware</Company>
+    <PackageProjectUrl>https://nonaconfig.com</PackageProjectUrl>
     <Description>CLI for Nona administration and configuration migrations.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>nona;cli;config;migration</PackageTags>

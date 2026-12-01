@@ -2,6 +2,7 @@
   "name": "nona-openfeature-provider",
   "version": "0.1.0",
   "description": "OpenFeature provider for Nona — use Nona remote config and feature flags through the OpenFeature server SDK.",
+  "homepage": "https://nonaconfig.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Ryware/nona-config.git",
@@ -37,7 +38,10 @@
     "configuration",
     "config"
   ],
-  "author": "Nona",
+  "author": {
+    "name": "Ryware",
+    "url": "https://ryware.dev"
+  },
   "license": "Apache-2.0",
   "engines": {
     "node": ">=18"
