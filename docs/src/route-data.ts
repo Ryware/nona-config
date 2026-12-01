@@ -1615,9 +1615,21 @@ function createBaseGraph(language: string): JsonLdNode[] {
 		{
 			'@type': 'Organization',
 			'@id': `${SITE_URL}/#organization`,
-			name: 'Nona Config',
-			url: SITE_URL,
-			sameAs: [REPOSITORY_URL],
+			name: 'Ryware',
+			url: 'https://ryware.dev',
+			email: 'contact@ryware.dev',
+			logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },
+			sameAs: [
+				'https://twitter.com/ryware',
+				'https://github.com/ryware/nona-config',
+				'https://hub.docker.com/r/rywaredev/nona',
+				'https://www.npmjs.com/package/nona-client',
+				'https://www.nuget.org/packages/Nona.Client',
+				'https://github.com/ryware/nona-config/releases',
+			],
+			foundingDate: '2024',
+			description:
+				'Ryware builds developer tools focused on simplicity. Nona is an open source remote configuration service for teams that want to keep control of their own infrastructure.',
 		},
 		{
 			'@type': 'WebSite',
@@ -1638,6 +1650,7 @@ function createBaseGraph(language: string): JsonLdNode[] {
 			description:
 				'Open source, self-hosted remote config and feature flag software for web, mobile, and backend applications.',
 			publisher: { '@id': `${SITE_URL}/#organization` },
+			targetProduct: { '@id': `${SITE_URL}/#software` },
 		},
 	];
 }
