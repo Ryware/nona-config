@@ -5,7 +5,7 @@
     <version>{{VERSION}}</version>
     <title>Nona CLI</title>
     <authors>Ryware</authors>
-    <owners>Ryware</owners>
+    <owners>rywaredev</owners>
     <projectUrl>https://github.com/Ryware/nona-config</projectUrl>
     <packageSourceUrl>https://github.com/Ryware/nona-config/tree/development/packaging/chocolatey</packageSourceUrl>
     <docsUrl>https://github.com/Ryware/nona-config/tree/development/cli/src/Nona.Cli</docsUrl>
