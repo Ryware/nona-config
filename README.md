@@ -94,6 +94,8 @@ The API key is bound to one project, so the request path only needs the environm
 
 Use [Docker Compose](deploy/compose/) on your own server, or deploy the same image to your own account with the [Fly.io config](deploy/fly/fly.toml) or the [Render Blueprint](deploy/render/render.yaml). See the [deployment guide](deploy/README.md) for setup steps.
 
+You can also deploy the same image in one click with [ZopDay](https://zop.dev/zopday/app/deploy?image=rywaredev/nona:latest&name=nona&port=8080&utm_source=github&utm_medium=one_click&utm_content=nona-config), to managed ZopCloud or to your own AWS or GCP account.
+
 ---
 
 ## Repository Layout
